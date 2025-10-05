@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load base_filters %}
+
+{% block content %}
+<h2 style="text-align:center;">{{ month_name }} {{ year }}</h2>
+<table class="calendar">
+    <tr>
+        <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+        <th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr>
+    {% for week in month_days %}
+    <tr>
+        {% for day in week %}
+        <td>
+            <a href="{% url 'tasks-by-day' day.year day.month day.day %}">
+                {{ day.day }}
+            </a>
+            {% for task in task_map|dict_get:day %}
+                <div class="{% if task.complete %}completed{% endif %}">
+                    {{ task.title }}
+                </div>
+            {% endfor %}
+
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tasks for {{ date|date:"F j, Y" }}</h2>
+<a href="{% url 'task-calendar' %}">⬅️ Back to Calendar</a>
+<table>
+    <tr><th>Task</th><th>Actions</th></tr>
+    {% for task in tasks %}
+    <tr>
+        <td>
+            <form method="POST" action="{% url 'task-toggle-complete' task.id %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="checkbox" name="complete" onchange="this.form.submit()" {% if task.complete %}checked{% endif %}>
+            </form>
+            <span {% if task.complete %}style="text-decoration: line-through; color: gray;"{% endif %}>
+                {{ task.title }} {% if task.deadline %}({{ task.deadline|date:"M d, Y H:i" }}){% endif %}
+            </span>
+        </td>
+        <td>
+            <a href="{% url 'task-edit' task.id %}">✏️ Edit</a> |
+            <a href="{% url 'task-delete' task.id %}">🗑️ Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">No tasks for this day.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
